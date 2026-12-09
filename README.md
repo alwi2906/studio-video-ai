@@ -1,71 +1,71 @@
 # Studio AI — Content Lab
 
-Aplikasi web internal untuk menguji alur produksi video dan menghubungkannya dengan berbagai penyedia AI.
+Aplikasi produksi konten video berbasis AI dengan dashboard, manajemen proyek, generator naskah, dan akses multi-provider yang aman melalui backend.
 
-## Dukungan provider AI
+## Provider didukung
 
-Studio mendukung beberapa provider melalui halaman **Pengaturan AI**:
+OpenAI, Google Gemini, Anthropic Claude, OpenRouter, Groq, DeepSeek, Mistral, dan endpoint custom yang kompatibel OpenAI.
 
-- OpenAI
-- Google Gemini
-- Anthropic Claude
-- OpenRouter
-- Groq
-- DeepSeek
-- Mistral
-- Custom provider kompatibel OpenAI
-
-Setiap provider dapat dipilih beserta API key, base URL, dan nama model. Konfigurasi disimpan di `localStorage` browser.
-
-## Fitur saat ini
-
-- Dashboard dan daftar proyek
-- Brief dan detail proyek
-- Penyimpanan naskah serta catatan produksi
-- Checklist quality assurance
-- Skor, revisi, dan estimasi biaya
-- Generator naskah dengan AI
-- Penyimpanan hasil AI ke proyek
-- Multi-provider AI
-- Tampilan responsif desktop dan ponsel
-
-## Menjalankan aplikasi
-
-Gunakan Node.js 20.19+ atau 22.12+.
+## Menjalankan lokal
 
 ```bash
-git clone https://github.com/alwi2906/studio-video-ai.git
-cd studio-video-ai
 npm install
+cp .env.example .env
+npm run dev:api
 npm run dev
 ```
 
-Buka alamat lokal yang ditampilkan Vite.
+Buka `http://localhost:5173`. API backend berjalan pada `http://localhost:8787` dan frontend Vite mem-proxy `/api` ke backend.
+
+Isi API key di `.env`, bukan di browser.
+
+## Build produksi
 
 ```bash
 npm run build
-npm run preview
+npm start
 ```
 
-## Cara menggunakan AI
+Buka `http://localhost:8787`.
 
-1. Buka **Pengaturan AI**.
-2. Pilih provider.
-3. Masukkan API key, model, dan base URL bila diperlukan.
-4. Simpan pengaturan.
-5. Buka **Studio AI**.
-6. Isi brief, lalu tekan **Generate konten**.
-7. Periksa hasil dan simpan ke proyek.
+## Deploy Vercel
 
-## Keamanan
+1. Impor repository ini ke Vercel.
+2. Tambahkan API key sebagai Environment Variables.
+3. Untuk Custom provider, tambahkan `CUSTOM_AI_API_KEY` dan `CUSTOM_AI_BASE_URL`.
+4. Deploy.
 
-Versi MVP ini memakai panggilan AI langsung dari browser. API key disimpan di `localStorage` dan tidak dikirim ke server aplikasi—namun key tetap ada di perangkat browser dan dapat terlihat oleh ekstensi atau kode yang dijalankan pada halaman.
+## Environment variables
 
-Untuk penggunaan berkelanjutan, tambahkan backend/serverless proxy agar API key disimpan sebagai environment secret. Jangan membagikan API key atau screenshot pengaturan yang memperlihatkan kunci.
+Lihat `.env.example`. Nama variabel:
 
-## Keterbatasan
+- `OPENAI_API_KEY`
+- `GEMINI_API_KEY`
+- `ANTHROPIC_API_KEY`
+- `OPENROUTER_API_KEY`
+- `GROQ_API_KEY`
+- `DEEPSEEK_API_KEY`
+- `MISTRAL_API_KEY`
+- `CUSTOM_AI_API_KEY`
+- `CUSTOM_AI_BASE_URL`
 
-- Belum ada autentikasi atau sinkronisasi cloud.
-- Belum ada generate gambar/video/suara otomatis.
-- Belum ada rendering atau penerbitan sosial.
-- Panggilan provider bergantung pada dukungan CORS provider.
+## Status fitur
+
+Sudah tersedia:
+
+- Dashboard dan statistik
+- CRUD proyek lokal
+- Brief, naskah, checklist, skor, revisi, dan biaya
+- Pemilihan provider/model
+- API backend aman
+- Generator naskah dan penyimpanan ke proyek
+- Build dan deployment Express/Vercel
+
+Belum wajib untuk MVP naskah:
+
+- Autentikasi pengguna
+- Database cloud
+- Sinkronisasi lintas perangkat
+- Generate gambar/video/suara
+- Render FFmpeg
+- Penjadwalan dan publikasi sosial
