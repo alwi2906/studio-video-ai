@@ -1,40 +1,71 @@
 # Studio AI — Content Lab
 
-Aplikasi web internal untuk menguji alur produksi konten video berbasis AI. Antarmuka menggunakan bahasa Indonesia dan responsif untuk desktop maupun ponsel.
+Aplikasi web internal untuk menguji alur produksi video dan menghubungkannya dengan berbagai penyedia AI.
 
-## Fitur MVP
+## Dukungan provider AI
 
-- Dashboard eksperimen dan ringkasan proyek
-- Form brief untuk membuat proyek video
-- Daftar proyek dengan pencarian dan filter status
-- Detail proyek dengan catatan/naskah yang bisa diedit
-- Alur kerja produksi lima tahap
+Studio mendukung beberapa provider melalui halaman **Pengaturan AI**:
+
+- OpenAI
+- Google Gemini
+- Anthropic Claude
+- OpenRouter
+- Groq
+- DeepSeek
+- Mistral
+- Custom provider kompatibel OpenAI
+
+Setiap provider dapat dipilih beserta API key, base URL, dan nama model. Konfigurasi disimpan di `localStorage` browser.
+
+## Fitur saat ini
+
+- Dashboard dan daftar proyek
+- Brief dan detail proyek
+- Penyimpanan naskah serta catatan produksi
 - Checklist quality assurance
-- Pencatatan skor, revisi, serta biaya eksperimen
-- Penyimpanan browser menggunakan `localStorage`
+- Skor, revisi, dan estimasi biaya
+- Generator naskah dengan AI
+- Penyimpanan hasil AI ke proyek
+- Multi-provider AI
+- Tampilan responsif desktop dan ponsel
 
-> Versi ini adalah prototipe lokal. Belum terhubung ke layanan generative AI, penyimpanan cloud, autentikasi, atau publikasi otomatis. Data hanya ada di browser/perangkat yang digunakan.
+## Menjalankan aplikasi
 
-## Menjalankan di komputer
-
-Perlu Node.js 20.19+ atau 22.12+.
+Gunakan Node.js 20.19+ atau 22.12+.
 
 ```bash
+git clone https://github.com/alwi2906/studio-video-ai.git
+cd studio-video-ai
 npm install
 npm run dev
 ```
 
-Buka URL lokal yang ditampilkan Vite (umumnya `http://localhost:5173`). Untuk mengecek build produksi:
+Buka alamat lokal yang ditampilkan Vite.
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Catatan uji coba
+## Cara menggunakan AI
 
-- Data awal contoh disediakan agar dashboard tidak kosong.
-- Buat proyek baru melalui tombol **Proyek baru**.
-- Buka proyek untuk mengubah status, menambah catatan, mengisi checklist QA, skor, revisi, dan estimasi biaya.
-- Perubahan tersimpan otomatis di `localStorage` browser.
-- Hindari memasukkan data pribadi atau rahasia; versi ini belum memiliki login maupun sinkronisasi.
+1. Buka **Pengaturan AI**.
+2. Pilih provider.
+3. Masukkan API key, model, dan base URL bila diperlukan.
+4. Simpan pengaturan.
+5. Buka **Studio AI**.
+6. Isi brief, lalu tekan **Generate konten**.
+7. Periksa hasil dan simpan ke proyek.
+
+## Keamanan
+
+Versi MVP ini memakai panggilan AI langsung dari browser. API key disimpan di `localStorage` dan tidak dikirim ke server aplikasi—namun key tetap ada di perangkat browser dan dapat terlihat oleh ekstensi atau kode yang dijalankan pada halaman.
+
+Untuk penggunaan berkelanjutan, tambahkan backend/serverless proxy agar API key disimpan sebagai environment secret. Jangan membagikan API key atau screenshot pengaturan yang memperlihatkan kunci.
+
+## Keterbatasan
+
+- Belum ada autentikasi atau sinkronisasi cloud.
+- Belum ada generate gambar/video/suara otomatis.
+- Belum ada rendering atau penerbitan sosial.
+- Panggilan provider bergantung pada dukungan CORS provider.
